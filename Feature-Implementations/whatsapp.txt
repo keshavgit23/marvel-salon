@@ -1,0 +1,57 @@
+Base URL
+https://wa.me/
+
+This is WhatsApp’s official Click-to-Chat API. When someone opens it, it launches WhatsApp (web or app).
+
+2. Phone number
+${whatsappNumber}
+
+This is a dynamic variable (React template string).
+Example:
+
+https://wa.me/919876543210
+
+👉 Must be in international format (no +, no spaces).
+
+3. Query parameter ?text=
+?text=
+
+This tells WhatsApp:
+➡️ “Send this message automatically in the chat box”
+
+4. Encoded message
+Hi%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Marvel%20Salon.
+
+This is URL-encoded text:
+
+Encoded	Actual
+%20	space
+%2C	comma
+
+So decoded, it becomes:
+
+Hi, I would like to book an appointment at Marvel Salon.
+5. Final URL (example)
+https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Marvel%20Salon.
+
+👉 When user clicks:
+
+WhatsApp opens
+That number chat opens
+Message is already typed (user just hits send)
+💡 In React
+<a
+  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Hi, I would like to book an appointment at Marvel Salon."
+  )}`}
+  target="_blank"
+>
+  Chat on WhatsApp
+</a>
+
+👉 encodeURIComponent() is important so you don’t manually write %20, %2C etc.
+
+⚠️ Common mistakes
+❌ Using +91 → use 91
+❌ Spaces in number
+❌ Not encoding message → breaks URL

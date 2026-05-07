@@ -1,0 +1,76 @@
+1. Embedded Map (inside your website)
+const googleMapsEmbed = "https://www.google.com/maps/embed?pb=....";
+
+👉 This is used with an <iframe>:
+
+<iframe
+  src={googleMapsEmbed}
+  width="100%"
+  height="300"
+  style={{ border: 0 }}
+  allowFullScreen
+  loading="lazy"
+/>
+✅ What it does:
+Shows a live map inside your page
+User can:
+Zoom
+Drag
+See location pin
+⚙️ How it works:
+embed?pb= → Google’s encoded map data
+That long pb string contains:
+Latitude & longitude
+Zoom level
+Place name (Marvel Salon Shirpur)
+
+👉 You don’t manually edit this.
+You copy it from Google Maps → Share → Embed a map
+
+🔗 2. Direct Maps Link (opens Google Maps)
+const googleMapsLink = "https://maps.google.com/?q=Marvel+Salon+Karwand+Naka+Shirpur";
+
+👉 Used like:
+
+<a href={googleMapsLink} target="_blank">
+  Open in Google Maps
+</a>
+✅ What it does:
+Opens Google Maps (app or browser)
+Searches for:
+“Marvel Salon Karwand Naka Shirpur”
+⚖️ Difference (important)
+Feature	Embed	Link
+Opens inside site	✅	❌
+Opens Google Maps app	❌	✅
+Interactive	Limited	Full
+Use case	Show location visually	Navigation
+🧠 Why both are used together
+
+Professional websites usually:
+
+Show embedded map → so user sees location instantly
+Provide “Get Directions” button → for real navigation
+🔥 Better implementation (what you should do)
+<div className="space-y-4">
+  {/* Embedded Map */}
+  <iframe
+    src={googleMapsEmbed}
+    className="w-full h-64 rounded-lg border"
+    loading="lazy"
+  />
+
+  {/* Open in Maps Button */}
+  <a
+    href={googleMapsLink}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-block bg-blue-500 text-white px-4 py-2 rounded-lg"
+  >
+    Get Directions
+  </a>
+</div>
+⚠️ Common mistakes
+❌ Editing the embed URL manually → breaks map
+❌ Not using target="_blank" → user leaves your site
+❌ Wrong place name → opens wrong location
