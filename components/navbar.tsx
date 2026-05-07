@@ -44,7 +44,7 @@ export function Navbar() {
           >
             <Scissors className="h-6 w-6 text-primary" />
             <span className="text-xl font-semibold tracking-tight">
-              Golus's Enrich Unisex </span>
+              Marvel Unisex Salon </span>
           </a>
 
           {/* Desktop Navigation */}
